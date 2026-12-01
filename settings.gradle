@@ -1,0 +1,11 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement {
+    repositories {
+        if (providers.gradleProperty('chinaMirror').isPresent()) {
+            maven { url 'https://maven.aliyun.com/repository/google'; content { includeGroupByRegex 'com\\.android.*'; includeGroupByRegex 'androidx.*' } }
+        }
+        google(); mavenCentral()
+    }
+}
+rootProject.name = 'Daohuo'
+include ':app'

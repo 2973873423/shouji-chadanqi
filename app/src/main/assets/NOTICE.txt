@@ -1,0 +1,17 @@
+到货验货 0.1.0
+
+ZXing core 3.5.4
+Copyright ZXing authors. Apache License 2.0.
+https://github.com/zxing/zxing/tree/zxing-3.5.4
+License: Apache-2.0.txt
+
+JExcelAPI 2.6.12
+Copyright Andy Khan and contributors. LGPL 2.1.
+https://jexcelapi.sourceforge.net/
+License: LGPL-2.1.txt
+Unmodified source archive is provided in the project third-party directory.
+https://repo.maven.apache.org/maven2/net/sourceforge/jexcelapi/jxl/2.6.12/jxl-2.6.12-sources.jar
+
+The application can be rebuilt with a modified version of JExcelAPI by
+replacing its dependency in app/build.gradle and running Gradle assembleRelease.
+The internal testing APK uses the local Android debug signing identity.

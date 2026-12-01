@@ -1,0 +1,39 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  000000000000000000000001 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DaohuoApp.swift"; sourceTree = "<group>"; };
+  000000000000000000000002 = { isa = PBXBuildFile; fileRef = 000000000000000000000001; };
+  000000000000000000000003 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Receipt.swift"; sourceTree = "<group>"; };
+  000000000000000000000004 = { isa = PBXBuildFile; fileRef = 000000000000000000000003; };
+  000000000000000000000005 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Scanner.swift"; sourceTree = "<group>"; };
+  000000000000000000000006 = { isa = PBXBuildFile; fileRef = 000000000000000000000005; };
+  000000000000000000000007 = { isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "import.js"; sourceTree = "<group>"; };
+  000000000000000000000008 = { isa = PBXBuildFile; fileRef = 000000000000000000000007; };
+  000000000000000000000009 = { isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "xlsx.full.min.js"; sourceTree = "<group>"; };
+  00000000000000000000000A = { isa = PBXBuildFile; fileRef = 000000000000000000000009; };
+  00000000000000000000000B = { isa = PBXFileReference; lastKnownFileType = text; path = "NOTICE.txt"; sourceTree = "<group>"; };
+  00000000000000000000000C = { isa = PBXBuildFile; fileRef = 00000000000000000000000B; };
+  00000000000000000000000D = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+  00000000000000000000000E = { isa = PBXBuildFile; fileRef = 00000000000000000000000D; };
+  00000000000000000000000F = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+  000000000000000000000010 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = Daohuo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  000000000000000000000013 = { isa = PBXGroup; children = (000000000000000000000011, 000000000000000000000012); sourceTree = "<group>"; };
+  000000000000000000000012 = { isa = PBXGroup; name = Products; children = (000000000000000000000010); sourceTree = "<group>"; };
+  000000000000000000000011 = { isa = PBXGroup; path = Daohuo; children = (000000000000000000000001, 000000000000000000000003, 000000000000000000000005, 000000000000000000000007, 000000000000000000000009, 00000000000000000000000B, 00000000000000000000000D, 00000000000000000000000F); sourceTree = "<group>"; };
+  000000000000000000000014 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000002, 000000000000000000000004, 000000000000000000000006); runOnlyForDeploymentPostprocessing = 0; };
+  000000000000000000000015 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000008, 00000000000000000000000A, 00000000000000000000000C, 00000000000000000000000E); runOnlyForDeploymentPostprocessing = 0; };
+  000000000000000000000016 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  000000000000000000000017 = { isa = XCBuildConfiguration; name = Debug; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; };
+  000000000000000000000018 = { isa = XCBuildConfiguration; name = Debug; buildSettings = { PRODUCT_NAME = Daohuo; PRODUCT_BUNDLE_IDENTIFIER = com.daohuo.receiving; INFOPLIST_FILE = Daohuo/Info.plist; GENERATE_INFOPLIST_FILE = NO; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; }; };
+  000000000000000000000019 = { isa = XCBuildConfiguration; name = Release; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Osize"; }; };
+  00000000000000000000001A = { isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = Daohuo; PRODUCT_BUNDLE_IDENTIFIER = com.daohuo.receiving; INFOPLIST_FILE = Daohuo/Info.plist; GENERATE_INFOPLIST_FILE = NO; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; }; };
+  00000000000000000000001B = { isa = XCConfigurationList; buildConfigurations = (000000000000000000000017, 000000000000000000000019); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  00000000000000000000001C = { isa = XCConfigurationList; buildConfigurations = (000000000000000000000018, 00000000000000000000001A); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  00000000000000000000001D = { isa = PBXNativeTarget; name = Daohuo; productName = Daohuo; productReference = 000000000000000000000010; productType = "com.apple.product-type.application"; buildConfigurationList = 00000000000000000000001C; buildPhases = (000000000000000000000014, 000000000000000000000016, 000000000000000000000015); buildRules = (); dependencies = (); };
+  00000000000000000000001E = { isa = PBXProject; attributes = { LastUpgradeCheck = 1600; }; buildConfigurationList = 00000000000000000000001B; compatibilityVersion = "Xcode 14.0"; developmentRegion = zh-Hans; knownRegions = ("zh-Hans", Base); mainGroup = 000000000000000000000013; productRefGroup = 000000000000000000000012; projectDirPath = ""; projectRoot = ""; targets = (00000000000000000000001D); };
+ };
+ rootObject = 00000000000000000000001E;
+}

@@ -1,0 +1,5 @@
+-dontwarn java.awt.**
+-dontwarn javax.imageio.**
+-dontwarn org.apache.log4j.**
+-dontwarn org.apache.commons.logging.**
+-keep class jxl.common.log.SimpleLogger { *; }
