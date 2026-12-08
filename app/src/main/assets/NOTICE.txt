@@ -1,4 +1,7 @@
-到货验货 0.1.0
+到货验货 0.3.0
+
+Project-owned code: Copyright 2026 L1ang and contributors.
+Licensed under Apache License 2.0; see Apache-2.0.txt.
 
 ZXing core 3.5.4
 Copyright ZXing authors. Apache License 2.0.

@@ -28,6 +28,22 @@ public class ReceiptStoreTest extends AndroidTestCase {
     private long task(String hash) {
         return store.importTask("单据", hash, Arrays.asList(product("a"), product("b")));
     }
+    public void testDeleteRemovesOnlySelectedTaskAndAllowsReimport() {
+        long first=task("delete"), second=task("keep");
+        store.record(first,"a","00123",3);
+        store.record(first,null,"unknown",2);
+        store.record(second,"a","00123",4);
+        store.deleteTask(first);
+        store.deleteTask(first);
+        assertTrue(store.products(first).isEmpty());
+        assertTrue(store.events(first).isEmpty());
+        assertEquals(-1L,store.taskByHash("delete"));
+        assertEquals(4L,store.received(second,"a"));
+        assertEquals(1,store.tasks().size());
+        rejects(()->store.record(first,"a","00123",1));
+        long fresh=task("delete");
+        assertEquals(0L,store.received(fresh,"a"));
+    }
     private void rejects(Runnable action) {
         try { action.run(); fail("Expected validation failure"); }
         catch (IllegalArgumentException | IllegalStateException expected) { }

@@ -209,6 +209,16 @@ public class ReceiptStore extends SQLiteOpenHelper {
             db.setTransactionSuccessful();
         } finally { db.endTransaction(); }
     }
+    public void deleteTask(long taskId) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete("events", "task_id=?", args(taskId));
+            db.delete("products", "task_id=?", args(taskId));
+            db.delete("tasks", "id=?", args(taskId));
+            db.setTransactionSuccessful();
+        } finally { db.endTransaction(); }
+    }
     public void finish(long taskId) {
         SQLiteDatabase db = getWritableDatabase();
         ContentValues v = new ContentValues(); v.put("finished", 1);

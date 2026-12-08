@@ -135,6 +135,13 @@ enum Files {
         // ponytail: one atomic snapshot per receipt. Move to SQLite if large tasks cause visible write delays.
         try JSONEncoder().encode(receipt).write(to:directory().appendingPathComponent(receipt.id+".json"),options:.atomic)
     }
+    static func delete(_ id: String) throws {
+        let path=try directory().appendingPathComponent(id+".json")
+        guard path.deletingLastPathComponent().standardizedFileURL == (try directory()).standardizedFileURL else {
+            throw Issue("单据标识无效")
+        }
+        if FileManager.default.fileExists(atPath:path.path) {try FileManager.default.removeItem(at:path)}
+    }
     static func history() throws -> [String] {
         try FileManager.default.contentsOfDirectory(at:directory(),includingPropertiesForKeys:[.contentModificationDateKey])
             .filter{$0.pathExtension=="json"}.sorted {

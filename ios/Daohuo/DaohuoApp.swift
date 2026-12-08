@@ -18,6 +18,7 @@ struct ReceiptView: View {
     @State private var overage=false
     @State private var incoming: URL?
     @State private var csv: URL?
+    @State private var deletingID: String?
 
     var body: some View {
         NavigationStack {
@@ -35,6 +36,13 @@ struct ReceiptView: View {
             }
         }
         .task { refresh() }
+        .confirmationDialog("删除这张单据及全部验货记录？",isPresented:Binding(get:{deletingID != nil},set:{if !$0 {deletingID=nil}}),titleVisibility:.visible){
+            Button("确认删除",role:.destructive){
+                guard let id=deletingID else{return}
+                deletingID=nil
+                do {try Files.delete(id);refresh()} catch {problem=error.localizedDescription}
+            }
+        } message:{Text((history.first{$0.id==deletingID}?.name ?? "")+"\n删除后无法撤销，需要保留结果请先导出。")}
         .fileImporter(isPresented:$picker,allowedContentTypes:["xls","xlsx"].compactMap{UTType(filenameExtension:$0)},allowsMultipleSelection:false){ result in
             do {if let url=try result.get().first {open(url)}} catch {if (error as NSError).code != NSUserCancelledError {problem=error.localizedDescription}}
         }
@@ -52,7 +60,16 @@ struct ReceiptView: View {
         List {
             Button("选择 Excel 文件"){picker=true}.font(.headline)
             Section("微信里的单据"){Text("在微信打开文件，选择“用其他应用打开”后点“到货验货”。也可以先存到“文件”，再从这里选择。")}
-            if !history.isEmpty {Section("继续验货"){ForEach(history.map(\.id),id:\.self){id in Button(history.first{$0.id==id}?.name ?? id){do{receipt=try Files.load(id);reset()}catch{problem=error.localizedDescription}}}}}
+            if !history.isEmpty {
+                Section("继续验货"){
+                    ForEach(history.map(\.id),id:\.self){id in
+                        VStack(alignment:.leading){
+                            Button(history.first{$0.id==id}?.name ?? id){do{receipt=try Files.load(id);reset()}catch{problem=error.localizedDescription}}
+                            Button("删除单据",role:.destructive){deletingID=id}
+                        }.buttonStyle(.borderless)
+                    }
+                }
+            }
         }
     }
     private func refresh(){

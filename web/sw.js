@@ -1,5 +1,5 @@
 const prefix = 'daohuo-shell-' + self.registration.scope + '-';
-const cacheName = prefix + '1';
+const cacheName = prefix + '2';
 const files = ['./','./index.html','./style.css','./app.js','./worker.js','./import.js','./vendor/xlsx.full.min.js','./vendor/zxing-browser.min.js','./manifest.webmanifest','./icon.png'];
 self.addEventListener('install',event => {
     event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files.map(f=>new Request(f,{cache:'reload'})))));

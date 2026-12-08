@@ -90,6 +90,31 @@ function makeCameraFile(code){
         xlsx.utils.book_append_sheet(book,xlsx.utils.aoa_to_sheet([['商品名称','条码','数量'],['离线验货','0010',6]]),'清单');
         await load({name:'离线.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from(xlsx.write(book,{type:'array',bookType:'xlsx'}))},'1 行商品 · 1 张单据');
         await manual('0010');assert.match(await page.locator('#result').innerText(),/离线验货/);
+        await btn('取消这笔').click();await btn('换单据').click();
+        const related=await page.evaluate(async()=> {
+            const jobs=await get('jobs');
+            return jobs.filter(j=>jobs.some(other=>other.id!==j.id && other.hash===j.hash));
+        });
+        assert.equal(related.length,2);
+        const remove=job=>page.getByRole('button',{name:'删除单据 '+job.name+' '+job.label,exact:true});
+        await remove(related[0]).click();await btn('关闭').click();
+        assert.ok(await page.evaluate(id=>get('jobs',id),related[0].id));
+        const stale=await context.newPage();await stale.goto(url);
+        await stale.waitForFunction(()=>!!db);await stale.evaluate(id=>openTask(id),related[0].id);
+        await remove(related[0]).click();await btn('确认删除').click();
+        await remove(related[0]).waitFor({state:'detached'});
+        assert.equal(await page.evaluate(id=>get('events',id),related[0].id),undefined);
+        assert.ok(await page.evaluate(hash=>get('books',hash),related[0].hash));
+        const conflict=await stale.evaluate(async()=>{
+            try {await save([...events,{id:crypto.randomUUID(),row:null,code:'stale',qty:1,time:Date.now()}]);return '';}
+            catch(e){return e.message;}
+        });
+        assert.match(conflict,/另一窗口/);await stale.close();
+        await remove(related[1]).click();await btn('确认删除').click();
+        await remove(related[1]).waitFor({state:'detached'});
+        assert.equal(await page.evaluate(hash=>get('books',hash),related[1].hash),undefined);
+        await page.reload();await load(combined,'1256 行商品 · 9 张单据');
+        await btn('最近登记').click();await page.getByText('还没有登记记录').waitFor();
         assert.deepEqual(errors,[]);
         console.log('PASS:',webkit?'WebKit manual lookup':'Chrome video EAN-13','+ two workbooks, overage, undo, outside item, CSV, duplicate candidates, browser relaunch with pending quantity, offline reload/new import, isolated document scopes.');
     }finally {await context.close();}

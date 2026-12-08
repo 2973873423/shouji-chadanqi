@@ -65,7 +65,33 @@ async function loadHistory() {
     if (jobs.length) area.append(el('h2','继续验货'));
     for (const j of jobs.sort((a,b) => b.time-a.time)) {
         entry(area, j.name, j.label + ' · ' + new Date(j.time).toLocaleString(), () => openTask(j.id));
+        const remove = button('删除单据', () => confirmAction('删除这张单据？',
+            j.name + ' · ' + j.label + '。该任务的验货记录和未提交输入将永久删除，需要保留结果请先导出。',
+            '确认删除', () => deleteTask(j.id)));
+        remove.setAttribute('aria-label','删除单据 ' + j.name + ' ' + j.label);
+        area.append(remove);
     }
+}
+async function deleteTask(id) {
+    if (writing) return;
+    writing = true;
+    try {
+        await new Promise((resolve,reject) => {
+            const tx = db.transaction(['jobs','events','books'],'readwrite',{durability:'strict'});
+            const jobs = tx.objectStore('jobs'), req = jobs.getAll();
+            req.onsuccess = () => {
+                const target = req.result.find(j => j.id === id);
+                jobs.delete(id); tx.objectStore('events').delete(id);
+                if (target && !req.result.some(j => j.id !== id && j.hash === target.hash))
+                    tx.objectStore('books').delete(target.hash);
+            };
+            tx.oncomplete = resolve;
+            tx.onabort = () => reject(Error('删除未完成，请重试'));
+        });
+        localStorage.removeItem(draftKey(id));
+        if (localStorage.getItem(lastTaskKey) === id) localStorage.removeItem(lastTaskKey);
+        closeDialog(); await loadHistory();
+    } finally { writing = false; }
 }
 function parseFile(buffer) {
     return new Promise((resolve,reject) => {
@@ -135,6 +161,7 @@ async function openTask(id) {
         req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error);
     });
     const [j, ledger] = await Promise.all([read(tx.objectStore('jobs').get(id)),read(tx.objectStore('events').get(id))]);
+    if (!j) { await home(); throw Error('这张单据已删除'); }
     const items = await get('books', j.hash), selected = new Set(j.selected);
     rows = items.filter(r => selected.has(scopeOf(r)));
     rowById = new Map(rows.map(r => [r.id,r])); task = j; events = ledger || []; draft = null;
@@ -162,7 +189,7 @@ async function save(next, recent) {
             const tx = db.transaction(['jobs','events'],'readwrite',{durability:'strict'}), jobs = tx.objectStore('jobs');
             const req = jobs.get(task.id);
             req.onsuccess = () => {
-                if (req.result.version !== task.version) { conflict = true; tx.abort(); return; }
+                if (!req.result || req.result.version !== task.version) { conflict = true; tx.abort(); return; }
                 jobs.put(updated); tx.objectStore('events').put(next,task.id);
             };
             tx.oncomplete = resolve;
